@@ -9,6 +9,16 @@ export interface GrammarTable {
   rows: string[][];
 }
 
+export interface Exercise {
+  id: string;
+  type: 'multiple-choice' | 'cloze' | 'dropdown';
+  question: string;
+  latin?: string;
+  options?: string[];
+  correctAnswer: string;
+  explanation?: string;
+}
+
 export interface GrammarSection {
   id: string;
   title: string;
@@ -17,6 +27,7 @@ export interface GrammarSection {
   tables?: GrammarTable[];
   examples?: Example[];
   subsections?: GrammarSection[];
+  exercises?: Exercise[];
 }
 
 export const grammarData: GrammarSection[] = [
@@ -30,6 +41,17 @@ export const grammarData: GrammarSection[] = [
       { latin: "liber legendus", german: "ein Buch, das gelesen wird / ein Buch, das gelesen werden soll / ein lesenswertes Buch" },
       { latin: "librī legendī", german: "Bücher, die gelesen werden / Bücher, die gelesen werden sollen / lesenswerte Bücher" },
     ],
+    exercises: [
+      {
+        id: "ex-ger-1",
+        type: "dropdown",
+        question: "Wähle die richtige Übersetzung für 'liber legendus':",
+        latin: "liber legendus",
+        options: ["ein gelesenes Buch", "ein Buch, das gelesen werden muss", "ein lesendes Buch"],
+        correctAnswer: "ein Buch, das gelesen werden muss",
+        explanation: "Das Gerundivum drückt oft eine Notwendigkeit oder eine Möglichkeit aus (Muss-Bestimmung)."
+      }
+    ]
   },
   {
     id: "fieri",
@@ -52,6 +74,16 @@ export const grammarData: GrammarSection[] = [
       { latin: "Etiam in prōvinciīs multa monumenta fiēbant (facta sunt).", german: "Auch in den Provinzen wurden viele Denkmäler geschaffen." },
       { latin: "Ita factum est, ut etiam in Galliā monumenta fierent.", german: "So geschah es, dass auch in Gallien Denkmäler geschaffen wurden." },
     ],
+    exercises: [
+      {
+        id: "ex-fieri-1",
+        type: "cloze",
+        question: "Ergänze die richtige Form von fieri (Imperfekt 3. Pers. Pl.):",
+        latin: "Multa monumenta ________.",
+        correctAnswer: "fiēbant",
+        explanation: "Die Form 'fiēbant' ist das Imperfekt Passiv (3. Person Plural) von fieri."
+      }
+    ]
   },
   {
     id: "gerundiv-attributiv",
@@ -64,6 +96,16 @@ export const grammarData: GrammarSection[] = [
       { latin: "Hic locus ad librum legendum idōneus nōn est.", german: "Dieser Platz ist nicht geeignet, um ein Buch zu lesen.", note: "Akkusativ nach Präp." },
       { latin: "Librō legendō nova cōgnōvī.", german: "Durch die Lektüre des Buches habe ich Neues kennengelernt.", note: "Ablativ" },
     ],
+    exercises: [
+      {
+        id: "ex-ger-attr-1",
+        type: "multiple-choice",
+        question: "Welcher Kasus liegt bei 'librī legendī' vor?",
+        options: ["Nominativ", "Genitiv", "Akkusativ", "Ablativ"],
+        correctAnswer: "Genitiv",
+        explanation: "In 'tempus librī legendī' ist 'librī legendī' ein Genitivus obiectivus."
+      }
+    ]
   },
   {
     id: "gerundiv-praedikativ",
@@ -76,6 +118,16 @@ export const grammarData: GrammarSection[] = [
       { latin: "Hī librī legendī nōn sunt.", german: "Diese Bücher dürfen nicht gelesen werden." },
       { latin: "Pārendum est.", german: "(Es) muss gehorcht werden. / Man muss gehorchen.", note: "Unpersönlich (Neutrum Singular)" },
     ],
+    exercises: [
+      {
+        id: "ex-ger-praed-1",
+        type: "dropdown",
+        question: "Wähle die passende Übersetzung für 'Hī librī legendī nōn sunt':",
+        options: ["Diese Bücher werden nicht gelesen.", "Diese Bücher dürfen nicht gelesen werden.", "Diese Bücher sind lesenswert."],
+        correctAnswer: "Diese Bücher dürfen nicht gelesen werden.",
+        explanation: "Das verneinte prädikative Gerundivum drückt ein Verbot oder eine Unmöglichkeit aus."
+      }
+    ],
     subsections: [
       {
         id: "dativus-auctoris",
@@ -84,6 +136,16 @@ export const grammarData: GrammarSection[] = [
         examples: [
           { latin: "Hic liber tibi legendus est.", german: "Dieses Buch muss von dir gelesen werden. / Du musst dieses Buch lesen." },
         ],
+        exercises: [
+          {
+            id: "ex-dat-auc-1",
+            type: "cloze",
+            question: "Wer ist der Urheber in 'Hic liber tibi legendus est'?",
+            latin: "tibi",
+            correctAnswer: "du",
+            explanation: "Der Dativ 'tibi' (dir) gibt an, wer die Handlung ausführen muss."
+          }
+        ]
       },
     ],
   },
@@ -100,6 +162,16 @@ export const grammarData: GrammarSection[] = [
           { latin: "Quis hoc dubitet?", german: "Wer könnte daran zweifeln? / Wer dürfte daran zweifeln?" },
           { latin: "Hoc nēmō crēdat/crēdiderit.", german: "Das dürfte keiner glauben. / Das glaubt wohl keiner." },
         ],
+        exercises: [
+          {
+            id: "ex-pot-1",
+            type: "dropdown",
+            question: "Welche Übersetzung passt zum Potentialis 'Quis hoc dubitet?'",
+            options: ["Wer zweifelt daran?", "Wer könnte daran zweifeln?", "Wer wird daran zweifeln?"],
+            correctAnswer: "Wer könnte daran zweifeln?",
+            explanation: "Der Potentialis drückt eine Möglichkeit aus, oft mit 'könnte' oder 'dürfte' übersetzt."
+          }
+        ]
       },
       {
         id: "deliberativ",
@@ -108,6 +180,16 @@ export const grammarData: GrammarSection[] = [
         examples: [
           { latin: "Quid faciam?", german: "Was soll ich tun?" },
         ],
+        exercises: [
+          {
+            id: "ex-del-1",
+            type: "multiple-choice",
+            question: "Was drückt der Deliberativ 'Quid faciam?' aus?",
+            options: ["Einen Befehl", "Eine Tatsache", "Eine Überlegung/Zweifel"],
+            correctAnswer: "Eine Überlegung/Zweifel",
+            explanation: "Der Deliberativ wird in Fragen verwendet, in denen man sich fragt, was zu tun ist."
+          }
+        ]
       },
     ],
   },
@@ -123,6 +205,15 @@ export const grammarData: GrammarSection[] = [
         examples: [
           { latin: "Augustum pācem facere cīvēs dēlectat.", german: "Dass Augustus Frieden schafft, erfreut die Bürger." },
         ],
+        exercises: [
+          {
+            id: "ex-aci-1",
+            type: "cloze",
+            question: "Was ist das Subjekt im Gliedsatz des AcI 'Augustum pācem facere'?",
+            correctAnswer: "Augustum",
+            explanation: "Im AcI wird das Subjekt des Gliedsatzes zum Akkusativ."
+          }
+        ]
       },
       {
         id: "pc",
