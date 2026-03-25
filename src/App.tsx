@@ -118,7 +118,7 @@ const ExerciseCard: React.FC<{ exercise: Exercise; onComplete: (correct: boolean
       )}
 
       <div className="space-y-3">
-        {exercise.type === 'multiple-choice' || exercise.type === 'dropdown' ? (
+        {exercise.type === 'multiple-choice' ? (
           <div className="grid gap-3">
             {exercise.options?.map((option, i) => (
               <button
@@ -140,6 +140,31 @@ const ExerciseCard: React.FC<{ exercise: Exercise; onComplete: (correct: boolean
                 </div>
               </button>
             ))}
+          </div>
+        ) : exercise.type === 'dropdown' ? (
+          <div className="relative">
+            <select
+              disabled={isSubmitted}
+              value={selectedOption || ''}
+              onChange={(e) => setSelectedOption(e.target.value)}
+              className={`w-full p-4 rounded-xl border appearance-none outline-none transition-all bg-white ${
+                isSubmitted 
+                  ? isCorrect ? 'border-emerald-500 bg-emerald-50' : 'border-red-500 bg-red-50'
+                  : 'border-stone-200 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-200'
+              }`}
+            >
+              <option value="" disabled>Bitte wählen...</option>
+              {exercise.options?.map((option, i) => (
+                <option key={i} value={option}>{option}</option>
+              ))}
+            </select>
+            <div className="absolute right-4 top-1/2 -translate-y-1/2 pointer-events-none flex items-center gap-2">
+              {isSubmitted ? (
+                isCorrect ? <CheckCircle2 className="text-emerald-500" /> : <XCircle className="text-red-500" />
+              ) : (
+                <ChevronRight size={18} className="text-stone-400 rotate-90" />
+              )}
+            </div>
           </div>
         ) : (
           <div className="relative">
@@ -273,24 +298,51 @@ const Trainer: React.FC<{ sections: GrammarSection[] }> = ({ sections }) => {
   }, [sections]);
 
   const [currentIndex, setCurrentIndex] = useState(0);
-  const [score, setScore] = useState(0);
+  const [correctCount, setCorrectCount] = useState(0);
+  const [incorrectCount, setIncorrectCount] = useState(0);
+  const [failedExercises, setFailedExercises] = useState<Exercise[]>([]);
+  const [phase, setPhase] = useState<'main' | 'review'>('main');
   const [completed, setCompleted] = useState(false);
 
+  const currentList = phase === 'main' ? allExercises : failedExercises;
+  const currentExercise = currentList[currentIndex];
+
   const handleComplete = (correct: boolean) => {
-    if (correct) setScore(s => s + 1);
+    if (phase === 'main') {
+      if (correct) {
+        setCorrectCount(s => s + 1);
+      } else {
+        setIncorrectCount(s => s + 1);
+        setFailedExercises(prev => [...prev, currentExercise]);
+      }
+    } else {
+      // In review phase, if correct, we don't necessarily need to track score again 
+      // but we could just show success. 
+      // If incorrect again, it stays in the "failed" pool for next time? 
+      // User said "Wiederhole zum Schluss alle falsch gelösten Sätze noch mal".
+      // Usually this means one review round.
+    }
   };
 
   const nextExercise = () => {
-    if (currentIndex < allExercises.length - 1) {
+    if (currentIndex < currentList.length - 1) {
       setCurrentIndex(currentIndex + 1);
     } else {
-      setCompleted(true);
+      if (phase === 'main' && failedExercises.length > 0) {
+        setPhase('review');
+        setCurrentIndex(0);
+      } else {
+        setCompleted(true);
+      }
     }
   };
 
   const resetTrainer = () => {
     setCurrentIndex(0);
-    setScore(0);
+    setCorrectCount(0);
+    setIncorrectCount(0);
+    setFailedExercises([]);
+    setPhase('main');
     setCompleted(false);
   };
 
@@ -317,9 +369,16 @@ const Trainer: React.FC<{ sections: GrammarSection[] }> = ({ sections }) => {
           <Trophy size={64} />
         </div>
         <h2 className="text-3xl font-bold text-stone-900 mb-2">Trainer abgeschlossen!</h2>
-        <p className="text-xl text-stone-600 mb-8">
-          Du hast <span className="font-bold text-indigo-600">{score}</span> von <span className="font-bold">{allExercises.length}</span> Aufgaben richtig gelöst.
-        </p>
+        <div className="flex gap-8 mb-8">
+          <div className="text-center">
+            <p className="text-xs font-bold text-stone-400 uppercase tracking-widest mb-1">Richtig</p>
+            <p className="text-3xl font-bold text-emerald-600">{correctCount}</p>
+          </div>
+          <div className="text-center">
+            <p className="text-xs font-bold text-stone-400 uppercase tracking-widest mb-1">Falsch</p>
+            <p className="text-3xl font-bold text-rose-600">{incorrectCount}</p>
+          </div>
+        </div>
         <button 
           onClick={resetTrainer}
           className="px-8 py-4 bg-indigo-600 text-white rounded-2xl font-bold hover:bg-indigo-700 transition-all shadow-lg shadow-indigo-200 flex items-center gap-2"
@@ -334,33 +393,58 @@ const Trainer: React.FC<{ sections: GrammarSection[] }> = ({ sections }) => {
     <div className="max-w-2xl mx-auto py-8">
       <div className="flex items-center justify-between mb-8">
         <div>
-          <h2 className="text-2xl font-bold text-stone-900">Grammatik-Trainer</h2>
-          <p className="text-stone-500">Aufgabe {currentIndex + 1} von {allExercises.length}</p>
+          <h2 className="text-2xl font-bold text-stone-900">
+            {phase === 'review' ? 'Wiederholung' : 'Grammatik-Trainer'}
+          </h2>
+          <p className="text-stone-500">
+            {phase === 'review' 
+              ? `Wiederholung ${currentIndex + 1} von ${failedExercises.length}`
+              : `Aufgabe ${currentIndex + 1} von ${allExercises.length}`
+            }
+          </p>
         </div>
-        <div className="text-right">
-          <p className="text-sm font-bold text-stone-400 uppercase tracking-widest">Score</p>
-          <p className="text-2xl font-mono font-bold text-emerald-600">{score}</p>
+        <div className="flex gap-4">
+          <div className="text-right">
+            <p className="text-[10px] font-bold text-emerald-500 uppercase tracking-widest">Richtig</p>
+            <p className="text-xl font-mono font-bold text-emerald-600">{correctCount}</p>
+          </div>
+          <div className="text-right">
+            <p className="text-[10px] font-bold text-rose-500 uppercase tracking-widest">Falsch</p>
+            <p className="text-xl font-mono font-bold text-rose-600">{incorrectCount}</p>
+          </div>
         </div>
       </div>
 
       <div className="w-full bg-stone-200 h-2 rounded-full mb-12 overflow-hidden">
         <motion.div 
           initial={{ width: 0 }}
-          animate={{ width: `${((currentIndex + 1) / allExercises.length) * 100}%` }}
-          className="bg-indigo-500 h-full"
+          animate={{ width: `${((currentIndex + 1) / currentList.length) * 100}%` }}
+          className={phase === 'review' ? "bg-amber-500 h-full" : "bg-indigo-500 h-full"}
         />
       </div>
 
+      {phase === 'review' && currentIndex === 0 && (
+        <motion.div 
+          initial={{ opacity: 0, y: -10 }}
+          animate={{ opacity: 1, y: 0 }}
+          className="mb-6 p-4 bg-amber-50 border border-amber-200 rounded-xl text-amber-800 text-sm font-medium flex items-center gap-3"
+        >
+          <BrainCircuit size={18} />
+          Lass uns die falsch beantworteten Fragen noch einmal wiederholen!
+        </motion.div>
+      )}
+
       <AnimatePresence mode="wait">
         <motion.div
-          key={allExercises[currentIndex].id}
+          key={`${phase}-${currentExercise.id}`}
           initial={{ x: 20, opacity: 0 }}
           animate={{ x: 0, opacity: 1 }}
           exit={{ x: -20, opacity: 0 }}
           transition={{ duration: 0.3 }}
         >
           <ExerciseCard 
-            exercise={allExercises[currentIndex]} 
+            key={`${phase}-${currentExercise.id}`}
+            exercise={currentExercise} 
             onComplete={handleComplete} 
           />
           
@@ -369,7 +453,7 @@ const Trainer: React.FC<{ sections: GrammarSection[] }> = ({ sections }) => {
               onClick={nextExercise}
               className="flex items-center gap-2 px-6 py-3 bg-stone-900 text-white rounded-xl font-semibold hover:bg-stone-800 transition-all"
             >
-              Nächste Aufgabe <ChevronRight size={18} />
+              {currentIndex < currentList.length - 1 ? 'Nächste Aufgabe' : 'Abschließen'} <ChevronRight size={18} />
             </button>
           </div>
         </motion.div>

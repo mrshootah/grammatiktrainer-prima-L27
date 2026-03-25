@@ -50,6 +50,14 @@ export const grammarData: GrammarSection[] = [
         options: ["ein gelesenes Buch", "ein Buch, das gelesen werden muss", "ein lesendes Buch"],
         correctAnswer: "ein Buch, das gelesen werden muss",
         explanation: "Das Gerundivum drückt oft eine Notwendigkeit oder eine Möglichkeit aus (Muss-Bestimmung)."
+      },
+      {
+        id: "ex-ger-2",
+        type: "multiple-choice",
+        question: "Wie wird das Gerundivum gebildet?",
+        options: ["Präsensstamm + -ba- + Endung", "Präsensstamm + -nd- + Endung", "Perfektstamm + -isse- + Endung"],
+        correctAnswer: "Präsensstamm + -nd- + Endung",
+        explanation: "Das Kennzeichen für nd-Formen (Gerundium und Gerundivum) ist die Silbe -nd-."
       }
     ]
   },
@@ -77,11 +85,27 @@ export const grammarData: GrammarSection[] = [
     exercises: [
       {
         id: "ex-fieri-1",
-        type: "cloze",
-        question: "Ergänze die richtige Form von fieri (Imperfekt 3. Pers. Pl.):",
-        latin: "Multa monumenta ________.",
-        correctAnswer: "fiēbant",
-        explanation: "Die Form 'fiēbant' ist das Imperfekt Passiv (3. Person Plural) von fieri."
+        type: "dropdown",
+        question: "Was ist die 3. Person Plural Präsens von fieri?",
+        options: ["fiunt", "fimus", "fiebant", "fient"],
+        correctAnswer: "fiunt",
+        explanation: "Die Form 'fiunt' ist die 3. Person Plural Präsens Indikativ."
+      },
+      {
+        id: "ex-fieri-2",
+        type: "multiple-choice",
+        question: "Welches Verb dient als Passiv zu 'facere' im Präsensstamm?",
+        options: ["esse", "fieri", "velle", "ferre"],
+        correctAnswer: "fieri",
+        explanation: "Fieri bedeutet 'gemacht werden' oder 'werden' und ist das Passiv-Pendant zu facere."
+      },
+      {
+        id: "ex-fieri-3",
+        type: "dropdown",
+        question: "Übersetze: 'Ita factum est.'",
+        options: ["So wird es gemacht.", "So geschah es.", "So muss es geschehen."],
+        correctAnswer: "So geschah es.",
+        explanation: "Factum est ist das Perfekt von fieri (es ist geschehen / es geschah)."
       }
     ]
   },
@@ -104,6 +128,22 @@ export const grammarData: GrammarSection[] = [
         options: ["Nominativ", "Genitiv", "Akkusativ", "Ablativ"],
         correctAnswer: "Genitiv",
         explanation: "In 'tempus librī legendī' ist 'librī legendī' ein Genitivus obiectivus."
+      },
+      {
+        id: "ex-ger-attr-2",
+        type: "dropdown",
+        question: "Übersetze: 'ad librum legendum'",
+        options: ["nachdem das Buch gelesen wurde", "um das Buch zu lesen", "während das Buch gelesen wird"],
+        correctAnswer: "um das Buch zu lesen",
+        explanation: "Die Konstruktion 'ad + Gerundivum im Akkusativ' drückt oft einen Zweck (Finalität) aus."
+      },
+      {
+        id: "ex-ger-attr-3",
+        type: "multiple-choice",
+        question: "Was bedeutet 'librō legendō' im Ablativ?",
+        options: ["durch das Lesen des Buches", "für das gelesene Buch", "wegen des Buches"],
+        correctAnswer: "durch das Lesen des Buches",
+        explanation: "Der Ablativ des Gerundivs drückt hier das Mittel (Instrumental) aus."
       }
     ]
   },
@@ -126,6 +166,22 @@ export const grammarData: GrammarSection[] = [
         options: ["Diese Bücher werden nicht gelesen.", "Diese Bücher dürfen nicht gelesen werden.", "Diese Bücher sind lesenswert."],
         correctAnswer: "Diese Bücher dürfen nicht gelesen werden.",
         explanation: "Das verneinte prädikative Gerundivum drückt ein Verbot oder eine Unmöglichkeit aus."
+      },
+      {
+        id: "ex-ger-praed-2",
+        type: "multiple-choice",
+        question: "Was bedeutet 'Pārendum est'?",
+        options: ["Man gehorcht.", "Man muss gehorchen.", "Man hat gehorcht."],
+        correctAnswer: "Man muss gehorchen.",
+        explanation: "Bei intransitiven Verben steht das prädikative Gerundivum unpersönlich im Neutrum Singular."
+      },
+      {
+        id: "ex-ger-praed-3",
+        type: "dropdown",
+        question: "Wie übersetzt man 'Carthāgō dēlenda est'?",
+        options: ["Karthago wurde zerstört.", "Karthago muss zerstört werden.", "Karthago wird zerstört werden."],
+        correctAnswer: "Karthago muss zerstört werden.",
+        explanation: "Das berühmte Zitat Catos nutzt das prädikative Gerundivum zur Forderung einer Notwendigkeit."
       }
     ],
     subsections: [
@@ -139,11 +195,19 @@ export const grammarData: GrammarSection[] = [
         exercises: [
           {
             id: "ex-dat-auc-1",
-            type: "cloze",
-            question: "Wer ist der Urheber in 'Hic liber tibi legendus est'?",
-            latin: "tibi",
-            correctAnswer: "du",
-            explanation: "Der Dativ 'tibi' (dir) gibt an, wer die Handlung ausführen muss."
+            type: "multiple-choice",
+            question: "Welche Funktion hat 'tibi' in 'Hic liber tibi legendus est'?",
+            options: ["Dativ des Besitzers", "Dativ des Urhebers (auctoris)", "Dativ des Zwecks"],
+            correctAnswer: "Dativ des Urhebers (auctoris)",
+            explanation: "Der Dativus auctoris gibt an, wer die durch das Gerundivum ausgedrückte Notwendigkeit erfüllen muss."
+          },
+          {
+            id: "ex-dat-auc-2",
+            type: "dropdown",
+            question: "Übersetze: 'Nōbīs pugnandum est.'",
+            options: ["Wir kämpfen.", "Wir müssen kämpfen.", "Sie müssen mit uns kämpfen."],
+            correctAnswer: "Wir müssen kämpfen.",
+            explanation: "Nōbīs ist der Dativus auctoris zu pugnandum est."
           }
         ]
       },
@@ -170,6 +234,14 @@ export const grammarData: GrammarSection[] = [
             options: ["Wer zweifelt daran?", "Wer könnte daran zweifeln?", "Wer wird daran zweifeln?"],
             correctAnswer: "Wer könnte daran zweifeln?",
             explanation: "Der Potentialis drückt eine Möglichkeit aus, oft mit 'könnte' oder 'dürfte' übersetzt."
+          },
+          {
+            id: "ex-pot-2",
+            type: "multiple-choice",
+            question: "Welche Zeitformen werden für den Potentialis der Gegenwart verwendet?",
+            options: ["Konjunktiv Präsens/Perfekt", "Konjunktiv Imperfekt", "Indikativ Präsens"],
+            correctAnswer: "Konjunktiv Präsens/Perfekt",
+            explanation: "Für die Gegenwart nutzt der Potentialis Präsens oder Perfekt Konjunktiv."
           }
         ]
       },
@@ -188,6 +260,14 @@ export const grammarData: GrammarSection[] = [
             options: ["Einen Befehl", "Eine Tatsache", "Eine Überlegung/Zweifel"],
             correctAnswer: "Eine Überlegung/Zweifel",
             explanation: "Der Deliberativ wird in Fragen verwendet, in denen man sich fragt, was zu tun ist."
+          },
+          {
+            id: "ex-del-2",
+            type: "dropdown",
+            question: "Übersetze: 'Quō mē vertam?'",
+            options: ["Wohin drehe ich mich?", "Wohin soll ich mich wenden?", "Wo bin ich?"],
+            correctAnswer: "Wohin soll ich mich wenden?",
+            explanation: "Ein klassischer Deliberativ (Überlegung in der Not)."
           }
         ]
       },
@@ -199,56 +279,137 @@ export const grammarData: GrammarSection[] = [
     content: ["Hier finden Sie eine Übersicht über die wichtigsten satzwertigen Konstruktionen im Lateinischen."],
     subsections: [
       {
-        id: "aci",
-        title: "Akkusativ mit Infinitiv (AcI)",
-        content: ["Der AcI ist eine sehr häufige Konstruktion nach Verben des Sagens, Glaubens, Wahrnehmens und Wollens."],
+        id: 'aci',
+        title: 'Akkusativ mit Infinitiv (AcI)',
+        content: ['Der AcI ist eine sehr häufige Konstruktion nach Verben des Sagens, Glaubens, Wahrnehmens und Wollens.'],
         examples: [
-          { latin: "Augustum pācem facere cīvēs dēlectat.", german: "Dass Augustus Frieden schafft, erfreut die Bürger." },
+          { latin: 'Augustum pācem facere cīvēs dēlectat.', german: 'Dass Augustus Frieden schafft, erfreut die Bürger.' }
         ],
         exercises: [
           {
-            id: "ex-aci-1",
-            type: "cloze",
-            question: "Was ist das Subjekt im Gliedsatz des AcI 'Augustum pācem facere'?",
-            correctAnswer: "Augustum",
-            explanation: "Im AcI wird das Subjekt des Gliedsatzes zum Akkusativ."
+            id: 'ex-aci-1',
+            type: 'multiple-choice',
+            question: 'Wie übersetzt man den Akkusativ im AcI meistens im Deutschen?',
+            options: ['Als Objekt', 'Als Subjekt eines "dass"-Satzes', 'Gar nicht'],
+            correctAnswer: 'Als Subjekt eines "dass"-Satzes',
+            explanation: 'Der Subjektsakkusativ des AcI wird im Deutschen zum Subjekt des abhängigen Satzes.'
+          },
+          {
+            id: 'ex-aci-2',
+            type: 'dropdown',
+            question: "Übersetze: 'Sciō tē adesse.'",
+            options: ['Ich weiß, dass du da bist.', 'Ich weiß von dir.', 'Du weißt, dass ich da bin.'],
+            correctAnswer: 'Ich weiß, dass du da bist.',
+            explanation: 'Sciō (Hauptverb) + tē (Akkusativ) + adesse (Infinitiv).'
+          },
+          {
+            id: 'ex-aci-3',
+            type: 'multiple-choice',
+            question: 'Welches Verb löst hier den AcI aus?',
+            latin: 'Dico te fortem esse.',
+            options: ['Dico', 'te', 'esse'],
+            correctAnswer: 'Dico',
+            explanation: 'Dico (ich sage) ist ein Verb des Sagens.'
+          },
+          {
+            id: 'ex-aci-4',
+            type: 'dropdown',
+            question: 'Was ist der Infinitiv in diesem AcI?',
+            latin: 'Video amicum venire.',
+            options: ['venire', 'Video', 'amicum'],
+            correctAnswer: 'venire',
+            explanation: 'Venire ist der Infinitiv (kommen).'
           }
         ]
       },
       {
-        id: "pc",
-        title: "Participium coniunctum (PC)",
-        content: ["Das PC ist ein Partizip, das mit einem Substantiv oder Pronomen übereingestimmt ist und als Satzglied fungiert."],
+        id: 'pc',
+        title: 'Participium coniunctum (PC)',
+        content: ['Das PC ist ein Partizip, das mit einem Substantiv oder Pronomen übereingestimmt ist und als Satzglied fungiert.'],
         examples: [
-          { latin: "Imperātor pācem faciēns ā cīvibus laudātur.", german: "Der Kaiser, der Frieden schafft / Weil der Kaiser Frieden schafft, wird er von den Bürgern gelobt." },
+          { latin: 'Imperātor pācem faciēns ā cīvibus laudātur.', german: 'Der Kaiser, der Frieden schafft / Weil der Kaiser Frieden schafft, wird er von den Bürgern gelobt.' }
         ],
+        exercises: [
+          {
+            id: 'ex-pc-1',
+            type: 'multiple-choice',
+            question: "Was bedeutet 'faciēns' in 'Imperātor pācem faciēns'?",
+            options: ['nachdem er Frieden gemacht hat', 'Frieden machend / der Frieden macht', 'um Frieden zu machen'],
+            correctAnswer: 'Frieden machend / der Frieden macht',
+            explanation: 'Das PPA (faciēns) drückt Gleichzeitigkeit aus.'
+          },
+          {
+            id: 'ex-pc-2',
+            type: 'dropdown',
+            question: 'Wähle die richtige Übersetzung für das PC:',
+            latin: 'Hostes victi fugerunt.',
+            options: ['Nachdem sie besiegt worden waren', 'Während sie siegten', 'Um zu siegen'],
+            correctAnswer: 'Nachdem sie besiegt worden waren',
+            explanation: 'Victi ist PPP (besiegt worden) und bezieht sich auf hostes.'
+          },
+          {
+            id: 'ex-pc-3',
+            type: 'multiple-choice',
+            question: 'Welches Zeitverhältnis drückt ein PPA im PC aus?',
+            options: ['Gleichzeitigkeit', 'Vorzeitigkeit', 'Nachzeitigkeit'],
+            correctAnswer: 'Gleichzeitigkeit',
+            explanation: 'Das PPA (Partizip Präsens Aktiv) steht für Gleichzeitigkeit.'
+          }
+        ]
       },
       {
-        id: "abl-abs",
-        title: "Ablativus absolutus (Abl. abs.)",
-        content: ["Der Abl. abs. ist eine vom restlichen Satz losgelöste Konstruktion im Ablativ."],
+        id: 'abl-abs',
+        title: 'Ablativus absolutus (Abl. abs.)',
+        content: ['Der Abl. abs. ist eine vom restlichen Satz losgelöste Konstruktion im Ablativ.'],
         examples: [
-          { latin: "Imperātōre pācem faciente cīvēs gaudent.", german: "Wenn der Kaiser Frieden schafft / Weil der Kaiser Frieden schafft, freuen sich die Bürger." },
+          { latin: 'Imperātōre pācem faciente cīvēs gaudent.', german: 'Wenn der Kaiser Frieden schafft / Weil der Kaiser Frieden schafft, freuen sich die Bürger.' }
         ],
-      },
-    ],
+        exercises: [
+          {
+            id: 'ex-abl-abs-1',
+            type: 'dropdown',
+            question: "Übersetze: 'Urbe captā hostēs discessērunt.'",
+            options: ['Die Stadt wurde eingenommen.', 'Nachdem die Stadt eingenommen worden war, gingen die Feinde weg.', 'Während die Stadt eingenommen wird...'],
+            correctAnswer: 'Nachdem die Stadt eingenommen worden war, gingen die Feinde weg.',
+            explanation: 'Das PPP (captā) im Abl. abs. drückt Vorzeitigkeit aus.'
+          },
+          {
+            id: 'ex-abl-abs-2',
+            type: 'multiple-choice',
+            question: 'Welche Endung deutet hier auf den Ablativ hin?',
+            latin: 'Sole oriente...',
+            options: ['-e', '-m', '-s'],
+            correctAnswer: '-e',
+            explanation: 'Die Endung -e ist typisch für den Ablativ Singular der 3. Deklination.'
+          },
+          {
+            id: 'ex-abl-abs-3',
+            type: 'dropdown',
+            question: 'Wie übersetzt man einen Abl. Abs. mit PPA?',
+            options: ['Gleichzeitig (während...)', 'Vorzeitig (nachdem...)', 'Zukünftig'],
+            correctAnswer: 'Gleichzeitig (während...)',
+            explanation: 'PPA im Abl. Abs. bedeutet Gleichzeitigkeit.'
+          }
+        ]
+      }
+    ]
   },
   {
-    id: "kulturwoerter",
-    title: "Kulturwörter erkennen",
-    content: ["Viele lateinische Wörter haben Spuren in modernen Sprachen hinterlassen."],
+    id: 'kulturwoerter',
+    title: 'Kulturwörter erkennen',
+    content: ['Viele lateinische Wörter haben Spuren in modernen Sprachen hinterlassen.'],
     tables: [
       {
-        headers: ["Latein", "Italienisch", "Spanisch", "Französisch", "Englisch", "Deutsch"],
+        headers: ['Latein', 'Italienisch', 'Spanisch', 'Französisch', 'Englisch', 'Deutsch'],
         rows: [
-          ["aedificium", "il edificio", "el edificio", "l'édifice", "edifice", "-"],
-          ["littera", "la lettera", "la letra", "la lettre", "letter", "-"],
-          ["lībertās", "la libertà", "la libertad", "la liberté", "liberty", "-"],
-          ["memoria", "la memoria", "la memoria", "la mémoire", "memory", "-"],
-          ["numerus", "il numero", "el número", "le numéro", "number", "die Nummer"],
-          ["studium", "lo studio", "el estudio", "l'étude", "study", "das Studium"],
-        ],
-      },
-    ],
-  },
+          ['aedificium', 'il edificio', 'el edificio', "l'édifice", 'edifice', '-'],
+          ['littera', 'la lettera', 'la letra', 'la lettre', 'letter', '-'],
+          ['lībertās', 'la libertà', 'la libertad', 'la liberté', 'liberty', '-'],
+          ['memoria', 'la memoria', 'la memoria', 'la mémoire', 'memory', '-'],
+          ['numerus', 'il numero', 'el número', 'le numéro', 'number', 'die Nummer'],
+          ['studium', 'lo studio', 'el estudio', "l'étude", 'study', 'das Studium']
+        ]
+      }
+    ]
+  }
 ];
